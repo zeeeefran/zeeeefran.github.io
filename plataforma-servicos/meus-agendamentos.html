@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!--
+    ============================================================
+    MEUS AGENDAMENTOS
+    ============================================================
+    Lista todos os agendamentos do usuário logado.
+    - Para clientes: mostra os serviços solicitados
+    - Para profissionais: mostra os serviços recebidos
+    Permite atualizar status dos agendamentos.
+    ============================================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+    <title>ServiçosJá - Meus Agendamentos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="navbar-container"></div>
+
+    <div class="container mt-4">
+        <h3 class="mb-4">&#128197; Meus Agendamentos</h3>
+
+        <!-- Filtro por status -->
+        <div class="mb-4">
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-outline-primary active" onclick="filtrarPorStatus('todos', this)">Todos</button>
+                <button type="button" class="btn btn-outline-primary" onclick="filtrarPorStatus('pendente', this)">Pendentes</button>
+                <button type="button" class="btn btn-outline-primary" onclick="filtrarPorStatus('aceito', this)">Aceitos</button>
+                <button type="button" class="btn btn-outline-primary" onclick="filtrarPorStatus('concluido', this)">Concluídos</button>
+                <button type="button" class="btn btn-outline-primary" onclick="filtrarPorStatus('recusado', this)">Recusados</button>
+            </div>
+        </div>
+
+        <div id="lista-agendamentos">
+            <div class="text-center py-4">
+                <div class="spinner-border text-primary" role="status"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        const usuario = verificarAuth();
+        let todosAgendamentos = [];
+
+        if (usuario) {
+            document.getElementById('navbar-container').innerHTML = gerarNavbar(usuario);
+            carregarAgendamentos();
+        }
+
+        /**
+         * Carrega todos os agendamentos do usuário
+         */
+        async function carregarAgendamentos() {
+            const resultado = await apiCall('agendar.php', 'GET');
+
+            if (resultado.sucesso) {
+                todosAgendamentos = resultado.agendamentos;
+                renderizarAgendamentos(todosAgendamentos);
+            } else {
+                mostrarNotificacao('Erro ao carregar agendamentos.', 'erro');
+            }
+        }
+
+        /**
+         * Filtra agendamentos por status
+         */
+        function filtrarPorStatus(status, btn) {
+            // Atualiza botões ativos
+            document.querySelectorAll('.btn-group .btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (status === 'todos') {
+                renderizarAgendamentos(todosAgendamentos);
+            } else {
+                renderizarAgendamentos(todosAgendamentos.filter(a => a.status === status));
+            }
+        }
+
+        /**
+         * Renderiza a lista de agendamentos
+         */
+        function renderizarAgendamentos(agendamentos) {
+            const container = document.getElementById('lista-agendamentos');
+
+            if (agendamentos.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <h5 class="text-muted">Nenhum agendamento encontrado</h5>
+                        ${usuario.tipo === 'cliente' 
+                            ? '<a href="busca.html" class="btn btn-primario mt-2">Buscar Profissionais</a>' 
+                            : '<p class="text-muted">Aguarde novas solicitações de serviço.</p>'}
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = agendamentos.map(ag => {
+                // Monta a informação do outro usuário
+                const outroNome = usuario.tipo === 'cliente' 
+                    ? (ag.profissional_nome || 'Profissional')
+                    : (ag.cliente_nome || 'Cliente');
+
+                // Botões de ação conforme tipo e status
+                let acoes = '';
+
+                if (usuario.tipo === 'profissional' && ag.status === 'pendente') {
+                    acoes = `
+                        <button class="btn btn-sm btn-success" onclick="atualizarStatus(${ag.id}, 'aceito')">
+                            &#10004; Aceitar
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="atualizarStatus(${ag.id}, 'recusado')">
+                            &#10006; Recusar
+                        </button>
+                    `;
+                }
+
+                if (usuario.tipo === 'profissional' && ag.status === 'aceito') {
+                    acoes = `
+                        <button class="btn btn-sm btn-primary" onclick="atualizarStatus(${ag.id}, 'concluido')">
+                            &#10004; Marcar como Concluído
+                        </button>
+                    `;
+                }
+
+                if (usuario.tipo === 'cliente' && ag.status === 'pendente') {
+                    acoes = `
+                        <button class="btn btn-sm btn-outline-danger" onclick="atualizarStatus(${ag.id}, 'cancelado')">
+                            Cancelar
+                        </button>
+                    `;
+                }
+
+                if (usuario.tipo === 'cliente' && ag.status === 'concluido') {
+                    acoes = `
+                        <a href="perfil-profissional.html?id=${ag.profissional_id}" class="btn btn-sm btn-secundario">
+                            &#11088; Avaliar
+                        </a>
+                    `;
+                }
+
+                return `
+                    <div class="agendamento-card">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap">
+                            <div>
+                                <h6 class="mb-1">${outroNome}</h6>
+                                ${ag.servico ? `<span class="servico-badge">${ag.servico}</span>` : ''}
+                            </div>
+                            ${badgeStatus(ag.status)}
+                        </div>
+                        <div class="mt-2">
+                            <div class="info-row">
+                                &#128197; ${formatarData(ag.data_servico)}
+                                ${ag.hora_servico ? ` às ${ag.hora_servico.substring(0, 5)}` : ''}
+                            </div>
+                            ${ag.localizacao ? `<div class="info-row">&#128205; ${ag.localizacao}</div>` : ''}
+                            ${ag.descricao_servico ? `<p class="text-muted small mt-1 mb-0">${ag.descricao_servico}</p>` : ''}
+                        </div>
+                        ${acoes ? `<div class="mt-2 d-flex gap-2">${acoes}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Atualiza o status de um agendamento
+         */
+        async function atualizarStatus(agendamentoId, status) {
+            const resultado = await apiCall('agendar.php', 'POST', {
+                acao: 'atualizar_status',
+                agendamento_id: agendamentoId,
+                status: status
+            });
+
+            if (resultado.sucesso) {
+                mostrarNotificacao(`Agendamento ${status} com sucesso!`, 'sucesso');
+                carregarAgendamentos();
+            } else {
+                mostrarNotificacao(resultado.mensagem, 'erro');
+            }
+        }
+    </script>
+</body>
+</html>

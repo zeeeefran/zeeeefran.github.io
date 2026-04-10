@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!--
+    ============================================================
+    PERFIL DO PROFISSIONAL
+    ============================================================
+    Exibe informações detalhadas do profissional:
+    - Dados pessoais e de serviço
+    - Médias detalhadas de avaliação (pontualidade, qualidade, postura)
+    - Lista de avaliações/comentários
+    - Formulário de agendamento
+    - Formulário de avaliação
+    ============================================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+    <title>ServiçosJá - Perfil Profissional</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="navbar-container"></div>
+
+    <div class="container mt-4">
+        <!-- Voltar -->
+        <a href="busca.html" class="btn btn-outline-secondary btn-sm mb-3">
+            &larr; Voltar à busca
+        </a>
+
+        <!-- Header do Perfil -->
+        <div class="perfil-header" id="perfil-header">
+            <div class="text-center py-4">
+                <div class="spinner-border text-primary" role="status"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Avaliações -->
+            <div class="col-lg-7 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">&#11088; Avaliações</h5>
+
+                        <!-- Médias detalhadas -->
+                        <div id="medias-avaliacao" class="mb-4"></div>
+
+                        <!-- Lista de avaliações -->
+                        <div id="lista-avaliacoes">
+                            <p class="text-muted">Carregando avaliações...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulários (Agendar e Avaliar) -->
+            <div class="col-lg-5 mb-4">
+                <!-- Formulário de Agendamento -->
+                <div class="card mb-3" id="card-agendamento">
+                    <div class="card-body">
+                        <h5 class="card-title">&#128197; Agendar Serviço</h5>
+                        <form onsubmit="solicitarAgendamento(event)">
+                            <div class="mb-3">
+                                <label for="ag-data" class="form-label">Data</label>
+                                <input type="date" class="form-control" id="ag-data" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="ag-hora" class="form-label">Horário</label>
+                                <input type="time" class="form-control" id="ag-hora">
+                            </div>
+                            <div class="mb-3">
+                                <label for="ag-descricao" class="form-label">Descrição do serviço</label>
+                                <textarea class="form-control" id="ag-descricao" rows="3"
+                                          placeholder="Descreva o que precisa ser feito..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primario w-100">
+                                Solicitar Serviço
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Formulário de Avaliação -->
+                <div class="card" id="card-avaliacao">
+                    <div class="card-body">
+                        <h5 class="card-title">&#11088; Avaliar Profissional</h5>
+                        <form onsubmit="enviarAvaliacao(event)">
+                            <div class="mb-3">
+                                <label class="form-label">Pontualidade</label>
+                                <div class="estrelas-input" data-campo="pontualidade">
+                                    <span class="estrela" data-valor="1" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="2" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="3" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="4" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="5" onclick="selecionarEstrela(this)">&#9734;</span>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Qualidade do Serviço</label>
+                                <div class="estrelas-input" data-campo="qualidade">
+                                    <span class="estrela" data-valor="1" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="2" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="3" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="4" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="5" onclick="selecionarEstrela(this)">&#9734;</span>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Postura Profissional</label>
+                                <div class="estrelas-input" data-campo="postura">
+                                    <span class="estrela" data-valor="1" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="2" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="3" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="4" onclick="selecionarEstrela(this)">&#9734;</span>
+                                    <span class="estrela" data-valor="5" onclick="selecionarEstrela(this)">&#9734;</span>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="av-comentario" class="form-label">Comentário (opcional)</label>
+                                <textarea class="form-control" id="av-comentario" rows="2"
+                                          placeholder="Conte como foi a experiência..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-secundario w-100">
+                                Enviar Avaliação
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        const usuario = verificarAuth();
+        let profissionalId = null;
+        const notas = { pontualidade: 0, qualidade: 0, postura: 0 };
+
+        if (usuario) {
+            document.getElementById('navbar-container').innerHTML = gerarNavbar(usuario);
+
+            // Pega o ID do profissional da URL
+            const params = new URLSearchParams(window.location.search);
+            profissionalId = params.get('id');
+
+            if (profissionalId) {
+                carregarPerfil(profissionalId);
+            }
+
+            // Se for profissional, esconde os formulários de agendamento/avaliação
+            if (usuario.tipo === 'profissional') {
+                document.getElementById('card-agendamento').style.display = 'none';
+                document.getElementById('card-avaliacao').style.display = 'none';
+            }
+
+            // Define data mínima como hoje
+            document.getElementById('ag-data').min = new Date().toISOString().split('T')[0];
+
+            // Se veio com parâmetro agendar=1, rola até o formulário
+            if (params.get('agendar') === '1') {
+                setTimeout(() => {
+                    document.getElementById('card-agendamento').scrollIntoView({ behavior: 'smooth' });
+                }, 1000);
+            }
+        }
+
+        /**
+         * Carrega o perfil completo do profissional
+         */
+        async function carregarPerfil(id) {
+            const resultado = await apiCall(`buscar_profissionais.php?id=${id}`, 'GET');
+
+            if (!resultado.sucesso) {
+                mostrarNotificacao('Profissional não encontrado.', 'erro');
+                return;
+            }
+
+            const prof = resultado.profissional;
+
+            // Renderiza o header do perfil
+            document.getElementById('perfil-header').innerHTML = `
+                <div class="row align-items-center">
+                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                        <div class="perfil-avatar mx-auto">${gerarIniciais(prof.nome)}</div>
+                    </div>
+                    <div class="col-md-7">
+                        <h3>${prof.nome}</h3>
+                        <span class="servico-badge mb-2">${prof.servico}</span>
+                        <p class="mt-2 mb-1">${prof.descricao || ''}</p>
+                        <div class="info-row">&#128205; ${prof.localizacao}</div>
+                        <div class="info-row">&#128188; ${prof.experiencia_anos} anos de experiência</div>
+                        <div class="info-row">
+                            ${prof.disponibilidade === 'Disponível' 
+                                ? '<span class="text-success">&#9679; Disponível</span>' 
+                                : '<span class="text-danger">&#9679; Indisponível</span>'}
+                        </div>
+                        ${prof.telefone ? `<div class="info-row">&#128222; ${prof.telefone}</div>` : ''}
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="stat-card">
+                            <div class="stat-number">${prof.media_avaliacao}</div>
+                            <div class="estrelas">${gerarEstrelas(prof.media_avaliacao)}</div>
+                            <div class="stat-label">${prof.total_avaliacoes} avaliações</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Renderiza médias detalhadas
+            if (prof.medias) {
+                document.getElementById('medias-avaliacao').innerHTML = `
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="fw-bold">${prof.medias.media_pontualidade || '0'}</div>
+                            <small class="text-muted">Pontualidade</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold">${prof.medias.media_qualidade || '0'}</div>
+                            <small class="text-muted">Qualidade</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="fw-bold">${prof.medias.media_postura || '0'}</div>
+                            <small class="text-muted">Postura</small>
+                        </div>
+                    </div>
+                    <hr>
+                `;
+            }
+
+            // Renderiza avaliações
+            renderizarListaAvaliacoes(prof.avaliacoes || []);
+        }
+
+        /**
+         * Renderiza a lista de avaliações
+         */
+        function renderizarListaAvaliacoes(avaliacoes) {
+            const container = document.getElementById('lista-avaliacoes');
+
+            if (avaliacoes.length === 0) {
+                container.innerHTML = '<p class="text-muted">Nenhuma avaliação ainda. Seja o primeiro a avaliar!</p>';
+                return;
+            }
+
+            container.innerHTML = avaliacoes.map(av => {
+                const media = ((av.nota_pontualidade + av.nota_qualidade + av.nota_postura) / 3).toFixed(1);
+                return `
+                    <div class="avaliacao-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="cliente-nome">${av.cliente_nome}</span>
+                            <small class="text-muted">${new Date(av.criado_em).toLocaleDateString('pt-BR')}</small>
+                        </div>
+                        <div class="estrelas">${gerarEstrelas(parseFloat(media))}</div>
+                        <div class="small text-muted mt-1">
+                            Pontualidade: ${av.nota_pontualidade} | 
+                            Qualidade: ${av.nota_qualidade} | 
+                            Postura: ${av.nota_postura}
+                        </div>
+                        ${av.comentario ? `<p class="comentario mt-2 mb-0">"${av.comentario}"</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Sistema de estrelas clicáveis para avaliação
+         * Ao clicar, preenche as estrelas até a selecionada
+         */
+        function selecionarEstrela(elemento) {
+            const valor = parseInt(elemento.dataset.valor);
+            const container = elemento.closest('.estrelas-input');
+            const campo = container.dataset.campo;
+
+            notas[campo] = valor;
+
+            // Atualiza visual das estrelas
+            const estrelas = container.querySelectorAll('.estrela');
+            estrelas.forEach(e => {
+                if (parseInt(e.dataset.valor) <= valor) {
+                    e.innerHTML = '&#9733;';
+                    e.classList.add('selecionada');
+                } else {
+                    e.innerHTML = '&#9734;';
+                    e.classList.remove('selecionada');
+                }
+            });
+        }
+
+        /**
+         * Solicita um agendamento com o profissional
+         */
+        async function solicitarAgendamento(e) {
+            e.preventDefault();
+
+            const dados = {
+                profissional_id: parseInt(profissionalId),
+                data: document.getElementById('ag-data').value,
+                hora: document.getElementById('ag-hora').value || null,
+                descricao: document.getElementById('ag-descricao').value || null
+            };
+
+            const resultado = await apiCall('agendar.php', 'POST', dados);
+
+            if (resultado.sucesso) {
+                mostrarNotificacao('Serviço solicitado com sucesso!', 'sucesso');
+                e.target.reset();
+            } else {
+                mostrarNotificacao(resultado.mensagem, 'erro');
+            }
+        }
+
+        /**
+         * Envia avaliação do profissional
+         */
+        async function enviarAvaliacao(e) {
+            e.preventDefault();
+
+            // Valida se todas as notas foram preenchidas
+            if (notas.pontualidade === 0 || notas.qualidade === 0 || notas.postura === 0) {
+                mostrarNotificacao('Por favor, preencha todas as notas.', 'aviso');
+                return;
+            }
+
+            const dados = {
+                profissional_id: parseInt(profissionalId),
+                nota_pontualidade: notas.pontualidade,
+                nota_qualidade: notas.qualidade,
+                nota_postura: notas.postura,
+                comentario: document.getElementById('av-comentario').value || null
+            };
+
+            const resultado = await apiCall('avaliar.php', 'POST', dados);
+
+            if (resultado.sucesso) {
+                mostrarNotificacao('Avaliação enviada com sucesso!', 'sucesso');
+                // Recarrega o perfil para mostrar a nova avaliação
+                carregarPerfil(profissionalId);
+                e.target.reset();
+                // Reseta estrelas
+                document.querySelectorAll('.estrelas-input .estrela').forEach(e => {
+                    e.innerHTML = '&#9734;';
+                    e.classList.remove('selecionada');
+                });
+                notas.pontualidade = 0;
+                notas.qualidade = 0;
+                notas.postura = 0;
+            } else {
+                mostrarNotificacao(resultado.mensagem, 'erro');
+            }
+        }
+    </script>
+</body>
+</html>

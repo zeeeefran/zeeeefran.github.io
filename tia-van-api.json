@@ -87,7 +87,7 @@
         "destaque": true
       },
       {
-        "id": 5,
+        "id": 9,
         "nome": "Empada de Calabresa com catupiry",
         "preco": 7.00,
         "categoria_id": 1,
@@ -98,7 +98,7 @@
         "id": 10,
         "nome": "Pastelzinho de Carne",
         "preco": 5.50,
-        "categoria_id": 2,
+        "categoria_id": 1,
         "imagem": "img/pastel.jpg",
         "destaque": true
       }

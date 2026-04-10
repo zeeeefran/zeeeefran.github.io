@@ -39,7 +39,7 @@
         <br>
         <span id="descri"></span>
         <br>
-        <img src="" id="image" alt="Imagem do personagem">
+        <img src="" id="image" alt="Imagem do personagem" style="display: none;">
     </div>
 
     <script>
@@ -63,7 +63,9 @@
                 document.getElementById('nomePersonagem').innerText = json.name;
                 document.getElementById('genero').innerText = json.gender;
                 document.getElementById('descri').innerText = json.description || "Sem descrição disponível.";
-                document.getElementById('image').src = json.image || "https://via.placeholder.com/200?text=Sem+Imagem";
+                const imgEl = document.getElementById('image');
+                imgEl.src = json.image || "https://via.placeholder.com/200?text=Sem+Imagem";
+                imgEl.style.display = "inline";
             } catch (error) {
                 console.error(error.message);
                 alert("Erro ao buscar os dados. Verifique o número e tente novamente.");

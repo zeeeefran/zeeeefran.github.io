@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!--
+    ============================================================
+    PÁGINA DE LOGIN E CADASTRO
+    ============================================================
+    Ponto de entrada da aplicação. Permite que o usuário
+    faça login ou crie uma nova conta (cliente ou profissional).
+    Usa Bootstrap 5 para o layout e fetch API para comunicação.
+    ============================================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ServiçosJá - Plataforma de serviços domésticos para condomínios">
+    <meta name="theme-color" content="#2563eb">
+    <title>ServiçosJá - Login</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Logo e título -->
+            <h2>&#127968; ServiçosJá</h2>
+            <p class="subtitle">Conectando moradores a profissionais de confiança</p>
+
+            <!-- ========== FORMULÁRIO DE LOGIN ========== -->
+            <div id="form-login">
+                <form onsubmit="fazerLogin(event)">
+                    <div class="mb-3">
+                        <label for="login-email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="login-email" 
+                               placeholder="seu@email.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="login-senha" class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="login-senha" 
+                               placeholder="Sua senha" required>
+                    </div>
+                    <button type="submit" class="btn btn-primario w-100" id="btn-login">
+                        Entrar
+                    </button>
+                </form>
+
+                <div class="auth-toggle">
+                    Não tem conta? <a href="#" onclick="mostrarCadastro()">Cadastre-se</a>
+                </div>
+
+                <!-- Usuários de teste -->
+                <div class="mt-3 p-3 bg-light rounded">
+                    <small class="text-muted d-block mb-1"><strong>Contas de teste:</strong></small>
+                    <small class="text-muted d-block">Cliente: maria@email.com / 123456</small>
+                    <small class="text-muted d-block">Profissional: joao@email.com / 123456</small>
+                </div>
+            </div>
+
+            <!-- ========== FORMULÁRIO DE CADASTRO ========== -->
+            <div id="form-cadastro" style="display: none;">
+                <form onsubmit="fazerCadastro(event)">
+                    <div class="mb-3">
+                        <label for="cad-nome" class="form-label">Nome completo</label>
+                        <input type="text" class="form-control" id="cad-nome" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cad-email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="cad-email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cad-senha" class="form-label">Senha (mín. 6 caracteres)</label>
+                        <input type="password" class="form-control" id="cad-senha" minlength="6" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cad-telefone" class="form-label">Telefone</label>
+                        <input type="tel" class="form-control" id="cad-telefone" 
+                               placeholder="(11) 99999-0000">
+                    </div>
+                    <div class="mb-3">
+                        <label for="cad-tipo" class="form-label">Tipo de conta</label>
+                        <select class="form-select" id="cad-tipo" onchange="toggleCamposProfissional()">
+                            <option value="cliente">Cliente (Morador)</option>
+                            <option value="profissional">Profissional</option>
+                        </select>
+                    </div>
+
+                    <!-- Campos extras para profissional -->
+                    <div id="campos-profissional" style="display: none;">
+                        <hr>
+                        <h6 class="mb-3">Dados Profissionais</h6>
+                        <div class="mb-3">
+                            <label for="cad-servico" class="form-label">Tipo de serviço</label>
+                            <select class="form-select" id="cad-servico">
+                                <option value="Faxina">Faxina</option>
+                                <option value="Jardinagem">Jardinagem</option>
+                                <option value="Piscina">Piscina</option>
+                                <option value="Eletricista">Eletricista</option>
+                                <option value="Encanador">Encanador</option>
+                                <option value="Pintor">Pintor</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cad-localizacao" class="form-label">Condomínio / Região</label>
+                            <input type="text" class="form-control" id="cad-localizacao" 
+                                   placeholder="Ex: Condomínio Jardim das Flores">
+                        </div>
+                        <div class="mb-3">
+                            <label for="cad-descricao" class="form-label">Descrição dos serviços</label>
+                            <textarea class="form-control" id="cad-descricao" rows="3"
+                                      placeholder="Descreva sua experiência e serviços oferecidos..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cad-experiencia" class="form-label">Anos de experiência</label>
+                            <input type="number" class="form-control" id="cad-experiencia" 
+                                   min="0" value="0">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primario w-100" id="btn-cadastro">
+                        Criar Conta
+                    </button>
+                </form>
+
+                <div class="auth-toggle">
+                    Já tem conta? <a href="#" onclick="mostrarLogin()">Faça login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        /**
+         * Alterna entre formulários de login e cadastro
+         */
+        function mostrarCadastro() {
+            document.getElementById('form-login').style.display = 'none';
+            document.getElementById('form-cadastro').style.display = 'block';
+        }
+
+        function mostrarLogin() {
+            document.getElementById('form-cadastro').style.display = 'none';
+            document.getElementById('form-login').style.display = 'block';
+        }
+
+        /**
+         * Mostra/esconde campos específicos do profissional
+         */
+        function toggleCamposProfissional() {
+            const tipo = document.getElementById('cad-tipo').value;
+            document.getElementById('campos-profissional').style.display = 
+                tipo === 'profissional' ? 'block' : 'none';
+        }
+
+        /**
+         * Processa o login
+         * Envia email e senha para a API e redireciona conforme o tipo
+         */
+        async function fazerLogin(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('login-email').value;
+            const senha = document.getElementById('login-senha').value;
+
+            const resultado = await apiCall('login.php', 'POST', { email, senha });
+
+            if (resultado.sucesso) {
+                // Salva dados da sessão no navegador
+                salvarSessao(resultado.usuario);
+                mostrarNotificacao('Login realizado com sucesso!', 'sucesso');
+
+                // Redireciona para o dashboard correto
+                setTimeout(() => {
+                    if (resultado.usuario.tipo === 'cliente') {
+                        window.location.href = 'dashboard-cliente.html';
+                    } else {
+                        window.location.href = 'dashboard-profissional.html';
+                    }
+                }, 500);
+            } else {
+                mostrarNotificacao(resultado.mensagem, 'erro');
+            }
+        }
+
+        /**
+         * Processa o cadastro
+         * Envia todos os dados para a API, incluindo dados do profissional
+         */
+        async function fazerCadastro(e) {
+            e.preventDefault();
+
+            const dados = {
+                nome: document.getElementById('cad-nome').value,
+                email: document.getElementById('cad-email').value,
+                senha: document.getElementById('cad-senha').value,
+                telefone: document.getElementById('cad-telefone').value,
+                tipo: document.getElementById('cad-tipo').value
+            };
+
+            // Adiciona campos do profissional se aplicável
+            if (dados.tipo === 'profissional') {
+                dados.servico = document.getElementById('cad-servico').value;
+                dados.localizacao = document.getElementById('cad-localizacao').value;
+                dados.descricao = document.getElementById('cad-descricao').value;
+                dados.experiencia_anos = parseInt(document.getElementById('cad-experiencia').value) || 0;
+            }
+
+            const resultado = await apiCall('cadastro.php', 'POST', dados);
+
+            if (resultado.sucesso) {
+                mostrarNotificacao('Cadastro realizado! Faça login para continuar.', 'sucesso');
+                setTimeout(mostrarLogin, 1500);
+            } else {
+                mostrarNotificacao(resultado.mensagem, 'erro');
+            }
+        }
+
+        // Verifica se já está logado e redireciona
+        window.addEventListener('load', () => {
+            const usuario = obterSessao();
+            if (usuario) {
+                window.location.href = usuario.tipo === 'cliente' 
+                    ? 'dashboard-cliente.html' 
+                    : 'dashboard-profissional.html';
+            }
+        });
+
+        // Registra o Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('Service Worker registrado:', reg.scope))
+                .catch(err => console.log('Erro ao registrar SW:', err));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+/**
+ * ============================================================
+ * ESTILOS PERSONALIZADOS DA PLATAFORMA
+ * ============================================================
+ * Complementa o Bootstrap 5 com estilos específicos do projeto.
+ * Variáveis CSS para manter consistência visual.
+ * ============================================================
+ */
+
+:root {
+    --cor-primaria: #2563eb;
+    --cor-primaria-hover: #1d4ed8;
+    --cor-secundaria: #059669;
+    --cor-fundo: #f8fafc;
+    --cor-card: #ffffff;
+    --cor-texto: #1e293b;
+    --cor-texto-secundario: #64748b;
+    --cor-borda: #e2e8f0;
+    --cor-estrela: #f59e0b;
+    --sombra-card: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --sombra-hover: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+    --raio-borda: 12px;
+}
+
+/* ============================================================
+   RESET E BASE
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    min-height: 100vh;
+}
+
+/* ============================================================
+   NAVBAR PERSONALIZADA
+   ============================================================ */
+
+.navbar-custom {
+    background: linear-gradient(135deg, var(--cor-primaria), #3b82f6);
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
+    padding: 0.75rem 0;
+}
+
+.navbar-custom .navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-custom .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+    color: #fff !important;
+}
+
+/* ============================================================
+   PÁGINAS DE AUTENTICAÇÃO (LOGIN/CADASTRO)
+   ============================================================ */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1rem;
+}
+
+.auth-card {
+    background: var(--cor-card);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-hover);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 480px;
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: var(--cor-primaria);
+    font-weight: 700;
+}
+
+.auth-card .subtitle {
+    text-align: center;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 2rem;
+}
+
+.auth-toggle {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.auth-toggle a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ============================================================
+   CARDS DE PROFISSIONAIS
+   ============================================================ */
+
+.profissional-card {
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    height: 100%;
+}
+
+.profissional-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-hover);
+}
+
+.profissional-card .card-header-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.profissional-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cor-primaria), #3b82f6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.profissional-card .nome {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+}
+
+.profissional-card .servico-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--cor-primaria);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.profissional-card .descricao {
+    color: var(--cor-texto-secundario);
+    font-size: 0.9rem;
+    margin: 0.75rem 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.profissional-card .info-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--cor-texto-secundario);
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+}
+
+/* ============================================================
+   SISTEMA DE ESTRELAS (AVALIAÇÃO)
+   ============================================================ */
+
+.estrelas {
+    display: inline-flex;
+    gap: 2px;
+}
+
+.estrela {
+    color: #d1d5db;
+    font-size: 1rem;
+}
+
+.estrela.ativa {
+    color: var(--cor-estrela);
+}
+
+.estrela.meia {
+    position: relative;
+    color: #d1d5db;
+}
+
+.nota-numero {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--cor-estrela);
+    margin-right: 0.3rem;
+}
+
+.total-avaliacoes {
+    color: var(--cor-texto-secundario);
+    font-size: 0.8rem;
+}
+
+/* Estrelas clicáveis para formulário de avaliação */
+.estrelas-input {
+    display: flex;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.estrelas-input .estrela {
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.estrelas-input .estrela:hover,
+.estrelas-input .estrela.selecionada {
+    color: var(--cor-estrela);
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+
+.dashboard-header {
+    background: linear-gradient(135deg, var(--cor-primaria), #3b82f6);
+    color: #fff;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.dashboard-header p {
+    opacity: 0.85;
+    margin-bottom: 0;
+}
+
+.stat-card {
+    background: var(--cor-card);
+    border-radius: var(--raio-borda);
+    padding: 1.25rem;
+    text-align: center;
+    border: 1px solid var(--cor-borda);
+}
+
+.stat-card .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+}
+
+.stat-card .stat-label {
+    color: var(--cor-texto-secundario);
+    font-size: 0.85rem;
+}
+
+/* ============================================================
+   FILTROS DE BUSCA
+   ============================================================ */
+
+.filtros-container {
+    background: var(--cor-card);
+    border-radius: var(--raio-borda);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--cor-borda);
+}
+
+/* ============================================================
+   PERFIL DO PROFISSIONAL (PÁGINA COMPLETA)
+   ============================================================ */
+
+.perfil-header {
+    background: var(--cor-card);
+    border-radius: var(--raio-borda);
+    padding: 2rem;
+    border: 1px solid var(--cor-borda);
+    margin-bottom: 2rem;
+}
+
+.perfil-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cor-primaria), #3b82f6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.avaliacao-item {
+    background: var(--cor-fundo);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.avaliacao-item .cliente-nome {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.avaliacao-item .comentario {
+    color: var(--cor-texto-secundario);
+    font-style: italic;
+}
+
+/* ============================================================
+   TABELA DE AGENDAMENTOS
+   ============================================================ */
+
+.agendamento-card {
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.2s;
+}
+
+.agendamento-card:hover {
+    box-shadow: var(--sombra-card);
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-pendente {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-aceito {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-recusado {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-concluido {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.status-cancelado {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* ============================================================
+   BOTÕES PERSONALIZADOS
+   ============================================================ */
+
+.btn-primario {
+    background: var(--cor-primaria);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primario:hover {
+    background: var(--cor-primaria-hover);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-secundario {
+    background: var(--cor-secundaria);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+}
+
+.btn-secundario:hover {
+    background: #047857;
+    color: #fff;
+}
+
+/* ============================================================
+   FORMULÁRIOS
+   ============================================================ */
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ============================================================
+   ALERTAS E TOASTS
+   ============================================================ */
+
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+/* ============================================================
+   LOADING / SPINNER
+   ============================================================ */
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9998;
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .auth-card {
+        padding: 1.5rem;
+        margin: 0.5rem;
+    }
+
+    .dashboard-header {
+        padding: 1.5rem 0;
+    }
+
+    .perfil-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+
+    .profissional-card {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .profissional-card .card-header-info {
+        flex-direction: column;
+        text-align: center;
+    }
+}

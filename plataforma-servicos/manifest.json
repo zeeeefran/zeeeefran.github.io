@@ -1,0 +1,27 @@
+{
+    "name": "ServiçosJá - Plataforma de Serviços Domésticos",
+    "short_name": "ServiçosJá",
+    "description": "Conectando moradores a profissionais de confiança em condomínios",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#f8fafc",
+    "theme_color": "#2563eb",
+    "orientation": "portrait-primary",
+    "scope": "./",
+    "icons": [
+        {
+            "src": "assets/images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "assets/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["business", "lifestyle"],
+    "lang": "pt-BR"
+}
